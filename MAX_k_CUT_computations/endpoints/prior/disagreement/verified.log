@@ -1,0 +1,15 @@
+width 5
+width 6
+width 7
+width 8
+width 9
+grid ready 5
+grid ready 6
+grid ready 7
+grid ready 8
+grid ready 9
+5 87723931 residual panels 4700 5534 margin 6.290152226925e-05
+6 89190208 residual panels 4497 4802 margin 4.807316316743333e-05
+7 90348221 residual panels 3747 4414 margin 4.550786011932857e-06
+8 91281792 all panels excluded
+9 92047832 all panels excluded

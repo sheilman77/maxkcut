@@ -1,0 +1,117 @@
+// Directed upper computation for a two-dimensional minimization.
+#pragma STDC FENV_ACCESS ON
+#include <algorithm>
+#include <cassert>
+#include <cfenv>
+#include <cmath>
+#include <iostream>
+#include <iomanip>
+#include <limits>
+#include <vector>
+#ifdef NDEBUG
+#error assertions required
+#endif
+using namespace std;
+static_assert(numeric_limits<double>::is_iec559);
+struct Point { double norm,m,a,b,c,d; };
+struct Row {double D,E,U; vector<double>K;};
+constexpr double dg=0x1p-48,dr=0x1p-52;
+double read(double scale) {
+    long long v=0;cin>>v;
+    assert(cin&&v>-(1LL<<52)&&v<(1LL<<52));
+    return double(v)*scale;
+}
+double mx(double t,double v){
+    return t*(t>=0?v+dg:v);
+}
+int main(){
+    assert(fesetround(FE_UPWARD)==0);
+    volatile double a=1.,b=0x1p-54;
+    assert(a+b>1.&&-a+b>-1.);
+    int s,J,H=1;cin>>s>>J;
+    assert(cin&&s>0&&H>0&&s%H==0&&s<=256&&J>=2&&J<=15);
+    vector<vector<Point>> g(J);
+    for(auto& row:g) {
+        row.resize((s+1)*(3*s+2)/2);
+        for(auto& p:row) p={read(dg),read(dg),read(dg),read(dg),read(dg),read(dg)};
+    }
+    double s0=0.817/(1<<J);
+    int n,nw;cin>>n>>nw;
+    assert(n>0&&nw>1&&cin);
+    vector<Row> rows(n);
+    for(auto& p:rows){
+        p.D=read(dr);p.E=read(dr);p.U=read(dr);assert(p.E<=p.U);
+        assert(p.D>0);
+        for(int j=0;j<3+J*(s+1)*(3*s+2)/2;j++) {
+            double v=read(dr);
+            assert(j==2?v<=0:v>=0);
+            p.K.push_back(v);
+        }
+    }
+    double worst=-1.e20;
+    for(int m=0;m<nw;++m){
+        int ns;cin>>ns;assert(ns==1||ns==2);
+        for(int chi=0;chi<ns;chi++){
+        double w=read(0x1p-16);
+        int tail;cin>>tail;
+        double goal=read(dg);
+        assert(w>0&&tail==(m+1==nw));
+        double total=0,total2=0;
+        bool split=ns==2;
+        for(const auto& h:rows) {
+            double D=h.D,K=min(h.K[0],h.K[1]*.25),E=h.E,HIGH=h.U;
+            double q=read(dr),r=read(dr),mq=max(-q,q+dr),mr=max(-r,r+dr);
+            double B0=max(HIGH-q,q+dr-E);
+            double B1=2.222*mq+1.814*max(0.,r+dr);
+            double A0=-D-K;
+            double M;
+            if(tail){
+                double T=B0+B1*s0;
+                M=T*T/(-A0);
+            }else{
+                double A=A0+2*B1/w,U=s0*w;
+                if(A>=0||(-A)*U-B0<=0) M=U*(2*B0+A*U);
+                else M=B0*B0/(-A);
+            }
+            double M2=M;
+            double eps=1./(24*s*s);int col=3;
+            for(int j=0;j<J;j++){
+                auto& row=g[j];
+                double be=eps*(2.566*mq+1.814*mr);
+                double ae=eps*((D+dr)-h.K[2]);
+                for(const auto& p:row) {
+                    double A=(-D)*p.norm-h.K[col++]+ae;
+                    double up=mx(HIGH,p.a)+mx(-2*q,p.c);
+                    double um=mx(-E,p.a)+mx(2*(q+dr),p.c);
+                    double vp=mx(HIGH,p.b)+mx(-2*q,p.d);
+                    double vm=mx(-E,p.b)+mx(2*(q+dr),p.d);
+                    double u=max(up,um),v=max(vp,vm);
+                    double norm=sqrt(u*u+v*v);
+                    double B=norm+2*mx(r+dr,p.m)+be;
+                    double value=w*(2*B+w*A);
+                    if(tail){assert(A<0);if(B+w*A>0)value=B*B/(-A);}
+                    if(split){
+                        bool t=-min(up,um)>1.73206*v;
+                        bool z=-min(vp,vm)>.57736*u;
+                        double edge=max(v,(1.73206*u+v)*.5);
+                        double edgeB=edge+2*mx(r+dr,p.m)+be;
+                        double edgeVal=w*(2*edgeB+w*A);
+                        M=max(M,((up<0&&t)||(um<0&&z))?edgeVal:value);
+                        M2=max(M2,((um<0&&t)||(up<0&&z))?edgeVal:value);
+                    }else M=max(M,value);
+                }
+                eps*=.25;
+            }
+            assert(isfinite(M)&&isfinite(M2));
+            total+=M;
+            total2+=M2;
+        }
+        if(chi==1)total=total2;
+        assert(isfinite(total));
+        worst=max(worst,total-goal);
+        cout<<fixed<<setprecision(8)<<"w "<<w<<" upper "<<total<<" target "<<goal<<" diff "<<total-goal<<" tail "<<tail<<endl;
+    }
+    }
+    string extra;assert(!(cin>>extra)&&cin.eof());
+    return worst>=0;
+}

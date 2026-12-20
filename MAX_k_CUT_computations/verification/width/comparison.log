@@ -1,0 +1,10 @@
+certified/d.05.json
+Finer-grid gain by coefficient {'A': Fraction(78135451, 10000000000), 'B': Fraction(3035393, 1250000000), 'C': Fraction(366699, 1250000000), 'D': Fraction(8328201, 10000000000), 'minus_mu_upper': Fraction(3769531, 10000000000)}
+refined/h.28-d.13.json
+Lower by 1/10000000000 in the same-grid precision test 52 B
+Lower by 1/10000000000 in the same-grid precision test 67 B
+Lower by 1/10000000000 in the same-grid precision test 80 B
+Finer-grid gain by coefficient {'A': Fraction(1378203, 156250000), 'B': Fraction(31856357, 10000000000), 'C': Fraction(2149339, 10000000000), 'D': Fraction(10238987, 10000000000), 'minus_mu_upper': Fraction(2275943, 5000000000)}
+refined/h.30-d.10.json
+Finer-grid gain by coefficient {'A': Fraction(45721443, 5000000000), 'B': Fraction(1959867, 625000000), 'C': Fraction(2694141, 10000000000), 'D': Fraction(10283037, 10000000000), 'minus_mu_upper': Fraction(2275943, 5000000000)}
+Strict improvements checked for all 615 stored numbers

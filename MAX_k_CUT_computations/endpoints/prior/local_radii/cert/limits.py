@@ -1,0 +1,2 @@
+# Millionths. Each value checked by high/cubic.py
+cubic=[338469,235493,186724,156616,136062,121077,109623,100550,93147,86978,81742]

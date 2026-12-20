@@ -1,0 +1,14 @@
+f8 ['.381', '.115', '.70', 12, 2080, 28]
+10 A 0.755481 B 0.133384 D 0.232642 base 0.203111 K 0.5331 VT 0.00323 0.04551
+wall 379.33370762699997
+Traceback (most recent call last):
+  File "finalbuild/proofs/lower/final/middle_width.py", line 243, in <module>
+    assert 11 in data
+           ^^^^^^^^^^
+AssertionError
+Traceback (most recent call last):
+  File "finalbuild/proofs/lower/final/replay.py", line 16, in <module>
+    subprocess.run([sys.executable, "middle_width.py", dest], cwd=work, check=True)
+  File "<python>/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['<python>/bin/python3', 'middle_width.py', '<temporary-directory>']' returned non-zero exit status 1.

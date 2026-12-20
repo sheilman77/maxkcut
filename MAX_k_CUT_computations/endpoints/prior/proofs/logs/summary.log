@@ -1,0 +1,10 @@
+Global comparison passed at [0.345000000000000000000000000000000000000000000 +/- 1.09e-46] in 66 boxes.
+11 local passed 63
+Global comparison passed at [0.370000000000000000000000000000000000000000000 +/- 9.12e-47] in 110 boxes.
+pass 125
+15 ok 17
+14 ok 19
+13 ok 71
+Global comparison passed at [0.350000000000000000000000000000000000000000000 +/- 1.06e-46] in 92 boxes.
+12 local passed 49
+All requested comparisons passed.

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euxo pipefail
+cd "$(dirname "$0")"
+python -c 'import flint, sys
+if not __debug__: sys.exit("Run with Python assertions enabled.")
+print(flint.__version__)'
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1
+(cd entry && sh verify.sh)
+python verify_beta.py
+python hermite_root.py
+python bad.py
+python cross.py
+(cd width && python width_cert.py . && python check_width.py)
+python finish.py

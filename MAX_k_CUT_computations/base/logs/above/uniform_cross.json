@@ -1,0 +1,72 @@
+[
+ {
+  "K": 92,
+  "upper_times_billion": 482230864,
+  "cap": ".485"
+ },
+ {
+  "K": 100,
+  "upper_times_billion": 455696242,
+  "cap": ".46"
+ },
+ {
+  "K": 120,
+  "upper_times_billion": 402492870,
+  "cap": ".405"
+ },
+ {
+  "K": 150,
+  "upper_times_billion": 345473455,
+  "cap": ".35"
+ },
+ {
+  "K": 200,
+  "upper_times_billion": 283292575,
+  "cap": ".285"
+ },
+ {
+  "K": 300,
+  "upper_times_billion": 213486302,
+  "cap": ".215"
+ },
+ {
+  "K": 400,
+  "upper_times_billion": 174220316,
+  "cap": ".175"
+ },
+ {
+  "K": 500,
+  "upper_times_billion": 148580354,
+  "cap": ".15"
+ },
+ {
+  "K": 700,
+  "upper_times_billion": 116563453,
+  "cap": ".117"
+ },
+ {
+  "K": 1000,
+  "upper_times_billion": 89803075,
+  "cap": ".09"
+ },
+ {
+  "K": 2000,
+  "upper_times_billion": 53529529,
+  "cap": ".054"
+ },
+ {
+  "K": 5000,
+  "upper_times_billion": 26461503,
+  "cap": ".027"
+ },
+ {
+  "K": 10000,
+  "upper_times_billion": 15307861,
+  "cap": ".0155"
+ },
+ {
+  "K": 50000,
+  "upper_times_billion": 4124090,
+  "cap": ".0042"
+ }
+]

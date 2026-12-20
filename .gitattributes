@@ -1,0 +1,4 @@
+# Preserve the exact bytes of reference data and scripts under Git.
+* -text
+*.npy binary
+*.npz binary
